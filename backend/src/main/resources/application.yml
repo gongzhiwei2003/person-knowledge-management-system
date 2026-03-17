@@ -1,0 +1,74 @@
+server:
+  address: 0.0.0.0   # 监听所有可用网络接口
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/knowledge_db?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+    show-sql: true
+
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+    user:
+      name: user
+      password: 123456
+
+#    open-in-view: false
+#      配置文件上传大小
+  servlet:
+    multipart:
+      max-file-size: 50MB          # 单个文件最大50MB
+      max-request-size: 50MB        # 总请求大小
+#  autoconfigure:
+#    exclude: org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration
+
+
+app:
+  cors:
+    allowed-origins: "http://localhost:5173,http://localhost:3000"
+    allowed-methods: "GET,POST,PUT,DELETE,OPTIONS"
+    allowed-headers: "*"
+    allow-credentials: true
+# 配置文件上传路径
+  upload:
+#    总的根目录
+    base-dir: D:/uploads
+#      头像目录
+    avatar-dir: ${app.upload.base-dir}/avatars
+#    笔记中的图片
+    image-dir: ${app.upload.base-dir}/images
+#    其他文件（音频、PDF、视频等)
+    file-dir: ${app.upload.base-dir}/files
+
+
+
+jwt:
+  secret: your-very-long-secret-key-at-least-32-characters-long!
+  expiration: 86400000
+
+logging:
+  level:
+    com.learn.knowledgesystem: DEBUG
+#    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    org.springframework.web: DEBUG
+    org.hibernate: DEBUG
+
+
+ai:
+  api-key: sk-4a91a33841d94b6d9eeaf585792c554d           #从 AI 服务商（如 DeepSeek、OpenAI）获取有效密钥
+  model: deepseek-chat
+  url: https://api.deepseek.com/v1/chat/completions
+  mock-enabled: false  # 新增，设置为 true 使用模拟数据，false 调用真实 API
+
